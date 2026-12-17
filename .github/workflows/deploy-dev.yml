@@ -6,8 +6,8 @@ on:
   workflow_dispatch:
 
 env:
-  LARAVEL_IMAGE: syahmi11/laravel-app
-  RUST_IMAGE: syahmi11/rust-app
+  LARAVEL_IMAGE: syacode/laravel-app
+  RUST_IMAGE: syacode/rust-app
   HELM_RELEASE: my-app-dev
   HELM_CHART_PATH: ./helm
   VALUES_FILE: ./helm/values-dev.yaml

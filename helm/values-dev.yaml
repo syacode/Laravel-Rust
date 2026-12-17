@@ -3,7 +3,7 @@
 laravel:
   replicaCount: 1
   image:
-    repository: syahmi11/laravel-app
+    repository: syacode/laravel-app
     tag: dev
   service:
     port: 80
@@ -11,7 +11,7 @@ laravel:
 rust:
   replicaCount: 1
   image:
-    repository: syahmi11/rust-app
+    repository: syacode/rust-app
     tag: dev
   service:
     port: 8000
