@@ -52,8 +52,7 @@ jobs:
           tags: |
             ${{ env.LARAVEL_IMAGE }}:${{ github.sha }}
             ${{ env.LARAVEL_IMAGE }}:dev
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+
 
       # ========== BUILD RUST ==========
       - name: Build & Push Rust
@@ -65,8 +64,7 @@ jobs:
           tags: |
             ${{ env.RUST_IMAGE }}:${{ github.sha }}
             ${{ env.RUST_IMAGE }}:dev
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+
 
       # ========== DEPLOY KE MINIKUBE VIA HELM + APISIX ==========
       - name: Deploy to Minikube
