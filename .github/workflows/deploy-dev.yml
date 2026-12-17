@@ -59,8 +59,8 @@ jobs:
       - name: Build & Push Rust
         uses: docker/build-push-action@v6
         with:
-          context: ./rust
-          file: ./rust/Dockerfile
+          context: ./rust-api
+          file: ./rust-api/Dockerfile
           push: true
           tags: |
             ${{ env.RUST_IMAGE }}:${{ github.sha }}
