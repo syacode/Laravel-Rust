@@ -1,22 +1,4 @@
-FROM php:8.4-fpm-alpine
-
-# Install deps - split supaya senang nampak mana yang fail
-RUN apk add --no-cache \
-    nginx \
-    curl \
-    git \
-    zip \
-    unzip \
-    supervisor \
-    libpng-dev \
-    libjpeg-turbo-dev \
-    freetype-dev \
-    libzip-dev \
-    oniguruma-dev \
-    $PHPIZE_DEPS \
-    && docker-php-ext-configure gd --with-freetype --with-jpeg \
-    && docker-php-ext-install -j$(nproc) pdo_mysql mbstring zip exif pcntl bcmath gd \
-    && rm -rf /var/cache/apk/*
+FROM syacode/php-84-laravel-base:latest
 
 COPY --from=composer:2.7 /usr/bin/composer /usr/bin/composer
 
