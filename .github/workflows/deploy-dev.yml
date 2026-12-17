@@ -9,8 +9,8 @@ env:
   LARAVEL_IMAGE: syahmi11/laravel-app
   RUST_IMAGE: syahmi11/rust-app
   HELM_RELEASE: my-app-dev
-  HELM_CHART_PATH: ./laravel-rust
-  VALUES_FILE: ./laravel-rust/values-dev.yaml
+  HELM_CHART_PATH: ./helm
+  VALUES_FILE: ./helm/values-dev.yaml
 
 jobs:
   build-and-deploy:
@@ -46,8 +46,8 @@ jobs:
       - name: Build & Push Laravel
         uses: docker/build-push-action@v6
         with:
-          context: ./laravel
-          file: ./laravel/Dockerfile
+          context: ./laravel_app
+          file: ./laravel_app/Dockerfile
           push: true
           tags: |
             ${{ env.LARAVEL_IMAGE }}:${{ github.sha }}
