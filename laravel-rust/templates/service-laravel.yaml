@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name }}-laravel
+spec:
+  selector:
+    app: laravel
+  ports:
+    - port: 8000
+      targetPort: {{ .Values.laravel.port }}
+      protocol: TCP

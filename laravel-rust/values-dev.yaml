@@ -1,0 +1,14 @@
+laravel:
+  image: laravel-app:dev
+  env:
+    - name: APP_ENV
+      value: "local"
+    - name: APP_DEBUG
+      value: "true"
+
+rust:
+  image: rust-api:dev
+
+apisix:
+  gateway:
+    type: NodePort

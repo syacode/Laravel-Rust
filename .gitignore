@@ -1,0 +1,85 @@
+# ===================== GENERAL =====================
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.swp
+*.bak
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+
+# ===================== ENV / SECRETS - PALING PENTING =====================
+# Jangan sekali-kali push benda ni!
+.env
+.env.*
+!.env.example
+!.env.testing
+*.key
+*.pem
+*.crt
+*.p12
+*.pfx
+kubeconfig
+config
+.secrets/
+secrets/
+
+# ===================== LARAVEL =====================
+/laravel/vendor/
+/laravel/node_modules/
+/laravel/public/hot
+/laravel/public/storage
+/laravel/storage/*.key
+/laravel/storage/app/public/*
+/laravel/storage/framework/cache/*
+/laravel/storage/framework/sessions/*
+/laravel/storage/framework/views/*
+/laravel/storage/logs/*
+/laravel/bootstrap/cache/*
+/laravel/.phpunit.result.cache
+/laravel/Homestead.json
+/laravel/Homestead.yaml
+/laravel/npm-debug.log
+/laravel/yarn-error.log
+/laravel/public/build
+
+# ===================== RUST =====================
+/rust/target/
+/rust/Cargo.lock
+**/*.rs.bk
+/rust/.cargo/
+
+# ===================== DOCKER =====================
+# Kalau awak build image, jangan push folder ni
+docker-data/
+data/
+mysql-data/
+postgres-data/
+*.sql.bak
+
+# ===================== KUBERNETES / HELM =====================
+# Chart dependency yang dah download, tak payah push - nanti helm dependency build akan download balik
+/laravel-rust/charts/
+*.tgz
+# Kubeconfig local
+.kube/
+*.kubeconfig
+
+# ===================== GITHUB ACTIONS / RUNNER =====================
+# Kalau awak guna self-hosted runner
+/actions-runner/
+_runner/
+_diag/
+*.tar.gz
+
+# ===================== NODE / FRONTEND (kalau ada Vite) =====================
+node_modules/
+dist/
+build/
+.vite/
+
+# ===================== OS / EDITOR =====================
+*.orig
+*.rej

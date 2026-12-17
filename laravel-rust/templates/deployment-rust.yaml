@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-rust
+  labels:
+    app: rust
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: rust
+  template:
+    metadata:
+      labels:
+        app: rust
+    spec:
+      containers:
+        - name: rust
+          image: {{ .Values.rust.image }}
+          imagePullPolicy: {{ .Values.imagePullPolicy }}
+          ports:
+            - containerPort: {{ .Values.rust.port }}
+          env:
+            {{- toYaml .Values.rust.env | nindent 12 }}

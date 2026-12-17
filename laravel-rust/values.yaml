@@ -1,0 +1,10 @@
+
+mysql:
+  enabled: true
+  image: mysql:8.0
+  rootPassword: "password"
+  database: laravel_rust
+  user: laravel
+  password: "laravel123"
+  port: 3306
+  storage: 1Gi

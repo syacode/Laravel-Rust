@@ -1,0 +1,16 @@
+apiVersion: apisix.apache.org/v2
+kind: ApisixRoute
+metadata:
+  name: {{ .Release.Name }}-rust-route
+spec:
+  http:
+    - name: rust-api
+      match:
+        hosts:
+          - localhost
+        paths:
+          - "/api/*"
+      backends:
+        - serviceName: {{ .Release.Name }}-rust
+          servicePort: 8080
+      priority: 10

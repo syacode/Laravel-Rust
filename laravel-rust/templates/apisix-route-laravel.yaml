@@ -1,0 +1,15 @@
+apiVersion: apisix.apache.org/v2
+kind: ApisixRoute
+metadata:
+  name: {{ .Release.Name }}-laravel-route
+spec:
+  http:
+    - name: laravel
+      match:
+        hosts:
+          - localhost
+        paths:
+          - "/*"
+      backends:
+        - serviceName: {{ .Release.Name }}-laravel
+          servicePort: 8000
