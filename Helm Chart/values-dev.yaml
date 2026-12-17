@@ -1,14 +1,63 @@
+# values-dev.yaml - untuk minikube
+
 laravel:
-  image: laravel-app:dev
-  env:
-    - name: APP_ENV
-      value: "local"
-    - name: APP_DEBUG
-      value: "true"
+  replicaCount: 1
+  image:
+    repository: syahmi11/laravel-app
+    tag: dev
+  service:
+    port: 80
 
 rust:
-  image: rust-api:dev
+  replicaCount: 1
+  image:
+    repository: syahmi11/rust-app
+    tag: dev
+  service:
+    port: 8000
 
+mysql:
+  auth:
+    database: laravel
+    username: root
+
+# ========== APISIX - NI BAHAGIAN PENTING ==========
 apisix:
+  enabled: true
+  # Untuk minikube, guna NodePort supaya boleh buka dari browser Windows
   gateway:
     type: NodePort
+    http:
+      nodePort: 30080
+  dashboard:
+    enabled: false
+
+  # Route APISIX
+  apisix:
+    routes:
+      # Semua /api/* pergi ke Laravel
+      - name: laravel-api
+        uris: ["/api/*"]
+        upstream:
+          type: roundrobin
+          nodes:
+            "my-app-dev-laravel:80": 1
+
+      # Semua / pergi ke Laravel jugak (web)
+      - name: laravel-web
+        uris: ["/", "/login", "/register", "/dashboard/*"]
+        upstream:
+          type: roundrobin
+          nodes:
+            "my-app-dev-laravel:80": 1
+
+      # Semua /rust/* pergi ke Rust
+      - name: rust-api
+        uris: ["/rust/*"]
+        upstream:
+          type: roundrobin
+          nodes:
+            "my-app-dev-rust:8000": 1
+        plugins:
+          proxy-rewrite:
+            regex_uri: ["^/rust/(.*)", "/$1"]
